@@ -1,73 +1,285 @@
-#affection-meter-container {
-    padding: 6px 12px;
-    background: var(--black30a, rgba(0, 0, 0, 0.3));
-    border-bottom: 1px solid var(--SmartThemeBorderColor, #444);
-    font-size: 12px;
-    user-select: none;
+#at-floating-root {
+  position: fixed;
+  right: 20px;
+  bottom: 90px;
+  z-index: 9999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
 }
 
-.affection-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 3px 0;
+/* 折叠态：小巧胶囊 */
+#at-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(24, 24, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f3f4f6;
+  font-size: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  cursor: grab;
+  transition: transform 0.12s ease, border-color 0.15s ease;
 }
 
-.aff-label {
-    min-width: 74px;
-    white-space: nowrap;
-    font-weight: 600;
+#at-pill:hover {
+  border-color: rgba(244, 114, 182, 0.65);
 }
 
-.aff-btn {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: var(--SmartThemeBodyColor, #ddd);
-    border-radius: 3px;
-    width: 22px;
-    height: 20px;
-    padding: 0;
-    cursor: pointer;
-    font-size: 12px;
-    line-height: 1;
-    transition: background .15s;
-}
-.aff-btn:hover { background: rgba(255, 255, 255, 0.2); }
-.aff-btn:active { transform: scale(0.96); }
-
-.aff-value {
-    min-width: 30px;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-    cursor: pointer;
-    border-radius: 3px;
-    padding: 1px 4px;
-    transition: background .15s;
-}
-.aff-value:hover { background: rgba(255, 255, 255, 0.08); }
-
-.aff-track {
-    flex: 1;
-    min-width: 60px;
-    height: 8px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.1);
-    overflow: hidden;
+#at-pill:active {
+  cursor: grabbing;
 }
 
-.aff-bar {
-    height: 100%;
-    width: 50%;
-    border-radius: 4px;
-    transition: width .3s ease, background .3s ease;
+.at-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.aff-source {
-    opacity: 0.5;
-    font-size: 10px;
-    white-space: nowrap;
-    max-width: 130px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.at-badge.char-to-user {
+  color: #fda4af;
+}
+
+.at-badge.user-to-char {
+  color: #93c5fd;
+}
+
+.at-inject-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  display: inline-block;
+}
+
+.at-inject-dot.off {
+  background: #64748b;
+}
+
+/* 展开态：紧凑面板 */
+#at-panel {
+  display: none;
+  width: 286px;
+  border-radius: 14px;
+  background: rgba(22, 22, 28, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f3f4f6;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  user-select: text;
+}
+
+#at-panel.open {
+  display: block;
+}
+
+#at-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: grab;
+  user-select: none;
+}
+
+#at-panel-header:active {
+  cursor: grabbing;
+}
+
+.at-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.at-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.at-icon-btn {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.at-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.at-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.at-pair-card {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.at-pair-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.at-pair-name {
+  font-weight: 600;
+}
+
+.at-score-text {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.at-stage {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.at-bar-bg {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin: 5px 0 6px;
+}
+
+.at-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.at-bar-fill.c2u {
+  background: linear-gradient(90deg, #fb7185, #f43f5e);
+}
+
+.at-bar-fill.u2c {
+  background: linear-gradient(90deg, #60a5fa, #3b82f6);
+}
+
+.at-reason {
+  font-size: 11px;
+  color: #cbd5e1;
+  line-height: 1.35;
+  min-height: 15px;
+}
+
+.at-quick-adjust {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.at-mini-btn {
+  flex: 1;
+  padding: 2px 0;
+  font-size: 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.at-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.at-inject-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.22);
+  font-size: 11px;
+  color: #d1fae5;
+}
+
+.at-inject-bar.off {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+}
+
+.at-status {
+  font-size: 11px;
+  color: #94a3b8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 设置抽屉 */
+#at-settings {
+  display: none;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 15, 20, 0.78);
+  font-size: 11px;
+}
+
+#at-settings.open {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.at-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.at-field label {
+  color: #cbd5e1;
+}
+
+.at-field input,
+.at-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 11px;
+}
+
+.at-save-btn {
+  padding: 6px;
+  border-radius: 8px;
+  border: none;
+  background: #ec4899;
+  color: #fff;
+  font-weight: 600;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.at-save-btn:hover {
+  background: #db2777;
 }
