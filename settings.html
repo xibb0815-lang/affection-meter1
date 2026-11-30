@@ -1,0 +1,79 @@
+<div class="affection-meter-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>Affection Meter</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <label class="checkbox_label">
+                <input id="affection_enabled" type="checkbox" />
+                <span>启用好感度条</span>
+            </label>
+
+            <label class="checkbox_label" style="margin-top:6px;">
+                <span>显示方向</span>
+            </label>
+            <select id="affection_display_mode" class="text_pole">
+                <option value="both">双边都显示（角色→我 / 我→角色）</option>
+                <option value="char">只显示「角色→我」</option>
+                <option value="user">只显示「我→角色」</option>
+            </select>
+
+            <label class="checkbox_label" style="margin-top:6px;">
+                <input id="affection_inject_prompt" type="checkbox" />
+                <span>在提示词中暴露好感度变量</span>
+            </label>
+            <label class="checkbox_label">
+                <input id="affection_parse_text" type="checkbox" />
+                <span>允许从文本解析「角色→我」好感度（只读兜底）</span>
+            </label>
+
+            <label class="checkbox_label" style="margin-top:8px;">
+                <span>步长（UI 按钮 ±，Shift 固定 ±1）</span>
+            </label>
+            <input id="affection_step" type="number" class="text_pole" min="1" />
+
+            <label class="checkbox_label" style="margin-top:8px;">
+                <span>数据源路径 · 角色→我（留空自动）</span>
+            </label>
+            <input id="affection_variable_path_char" type="text" class="text_pole"
+                   placeholder="如 stat_data.好感度" />
+
+            <label class="checkbox_label" style="margin-top:6px;">
+                <span>数据源路径 · 我→角色（留空自动）</span>
+            </label>
+            <input id="affection_variable_path_user" type="text" class="text_pole"
+                   placeholder="如 stat_data.user_affection" />
+
+            <label class="checkbox_label" style="margin-top:8px;">
+                <span>[AFFECTION] 标签解析策略</span>
+            </label>
+            <select id="affection_delta_tag" class="text_pole">
+                <option value="auto">auto（仅内置存储时解析）</option>
+                <option value="on">on（始终解析）</option>
+                <option value="off">off（完全交给角色卡）</option>
+            </select>
+
+            <div class="flex-container" style="margin-top:8px; gap:8px;">
+                <div>
+                    <label>最小值</label>
+                    <input id="affection_min" type="number" class="text_pole" />
+                </div>
+                <div>
+                    <label>最大值</label>
+                    <input id="affection_max" type="number" class="text_pole" />
+                </div>
+            </div>
+
+            <div class="flex-container" style="margin-top: 8px;">
+                <input id="affection_reset_btn" class="menu_button" type="button" value="双边重置为 50" />
+            </div>
+            <small style="display:block; margin-top:8px; opacity:0.7;">
+                提示：<br/>
+                · <code>[AFFECTION:+5]</code>、<code>[AFFECTION_CHAR:+5]</code> → 角色→我<br/>
+                · <code>[AFFECTION_USER:+3]</code> → 我→角色<br/>
+                · 进度条右侧灰字表示实际数据源。
+            </small>
+        </div>
+    </div>
+</div>
